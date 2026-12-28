@@ -1,84 +1,125 @@
-# Becoming — Desktop Productivity App
 
-Becoming is a personal planning and organization application designed around the way students manage their academic, professional, and daily lives. It brings multiple planning tools into a single, local-first interface.
+# Becoming — 2027 Life Planner
 
-This repository is the **portfolio edition** of a personalized 2027 planner, adapted from the editable application source and desktop wrapper. Personal information, private records, and personalized initial settings are not included. This edition uses its own storage key and desktop profile.
+## About the Project
+
+As a college student trying to balance academics, work, personal goals, finances, and preparing for graduate school, I wanted a way to organize everything in one place.
+
+I created Becoming because I wanted a digital planner that was both functional and something I would genuinely enjoy using every day. Instead of relying on several different applications, I wanted to bring the tools I needed into one personalized desktop application.
+
+My goal was to combine my interest in technology with my passion for organization, personal growth, and productivity.
 
 ## Features
 
-| Workspace | Features |
-|---|---|
-| Overview | Daily tasks, priorities, goal progress, and milestone tracking |
-| Planner | Daily, weekly, and monthly schedules; recurring events and notes |
-| Academics | Course and assignment tracking, GPA estimates, and credit progress |
-| Wellness | User-entered wellbeing check-ins, routines, activity and meal records |
-| Career | Applications, project tracking, networking contacts, and deadlines |
-| Finances | Monthly budgets, transactions, recurring bills, savings goals, and annual summaries |
-| Personal | Reading list, goals, important dates, and personal notes |
-| Journal | Date-based entries, prompts, mood, reflections, search, and export |
+### Overview
+- Daily tasks and priorities
+- Goal progress tracking
+- Personal milestones
 
-## Technologies
+### Planner
+- Daily, weekly, and monthly calendars
+- Recurring events
+- Task management and daily notes
 
-- JavaScript, React, HTML and CSS
-- Vite for front-end development and production builds
-- Electron desktop wrapper with a restricted local-content protocol
-- LocalStorage, validated JSON backup and restore, and CSV export
-- Node.js test runner for data models and desktop protocol tests
+### Academics
+- Course and assignment tracking
+- GPA calculations and projections
+- Graduation credit progress
 
-## Technical Design
+### Wellness
+- Habit and routine tracking
+- Personal wellness check-ins
+- Activity and food journaling
 
-The interface uses React components, with date utilities, calculations, and validation separated from the presentation layer. Planner records are persisted locally and can be exported as backups. Financial amounts are represented internally as integer cents. GPA calculations use credit-weighted estimates based on the included grade scale and do not replace an official degree audit.
+### Career
+- Graduate school and job application tracking
+- Portfolio project organization
+- Networking contacts and deadlines
 
-The desktop wrapper isolates renderer processes, disables Node integration in the renderer, denies permission requests, restricts navigation and serves bundled assets through a local protocol. It does not require a backend or user account.
+### Finances
+- Monthly budgeting
+- Income and expense tracking
+- Savings goals and recurring bills
 
-## Getting Started
+### Personal & Journal
+- Reading lists and personal goals
+- Important dates
+- Journal entries and reflection prompts
 
-Install Node.js 22 or later, then run:
+## Technologies Used
+
+- JavaScript
+- React
+- HTML
+- CSS
+- Vite
+- Electron
+- Node.js
+- LocalStorage
+- Git and GitHub
+
+## What I Learned
+
+Working on Becoming allowed me to apply my computer science background to a real problem that I experienced in my daily life.
+
+Through this project, I gained experience with:
+
+- Designing user interfaces around practical needs
+- Organizing and managing application data
+- Developing reusable components
+- Implementing local data storage
+- Creating calculations for academic and financial tracking
+- Debugging and testing application functionality
+- Adapting a web application into a desktop application
+
+This project also helped me better understand how technology can improve organization, efficiency, and everyday decision-making.
+
+## Running the Application
+
+Install Node.js, then run the following commands from the project folder:
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite.
-
-### Desktop mode
-
-On a Mac, run:
+To launch the desktop version:
 
 ```bash
 npm run desktop
 ```
 
-This builds the front end and launches the portfolio copy using Electron. The first launch requires internet access to download dependencies and Electron. This source edition is not a signed or notarized macOS installer.
-
-### Automated tests
+To run the automated tests:
 
 ```bash
 npm test
 ```
 
-## Repository Structure
+## Privacy
 
-```text
-src/               React screens, styles, and data models
-public/            Bundled artwork
-desktop/           Electron window, protocol handler, and configuration
-test/              Data-model tests
-package.json       Project scripts and dependencies
-```
+This repository contains a generalized portfolio version of my personal application. Personal information, academic records, financial records, and journal entries have been excluded.
 
-## Privacy and Scope
+The application stores user-entered information locally rather than requiring an online account or database.
 
-- The demo starts with generic settings and empty private records.
-- Real planner entries are stored locally, not sent to a backend.
-- Local storage is not encrypted; exported backup files may contain sensitive data.
-- Do not commit personal backups, academic records, journal entries, or financial information.
-- The portfolio edition is based on the editable application source; it does not include the later personalized installer or desktop widget updates.
-- The 2027 date range is intentional.
+## Development
 
-## Development and Assets
+I developed the concept, design direction, feature requirements, and personalized workflows for Becoming, using AI assistance throughout implementation, debugging, and testing.
 
-Concept and design direction by **Ansley Alexander**, with AI-assisted implementation, iteration and testing. The bundled coastal artwork was AI-generated for the original application. The portfolio edition uses original daily reflection prompts rather than the private edition's licensed scripture excerpts.
+This portfolio edition represents the core application rather than every personalized update in my installed version.
 
-Computer Science — Sewanee: The University of the South | Class of 2027
+## Future Improvements
+
+- Expand data visualization and progress tracking
+- Add more customization options
+- Improve productivity analytics
+- Continue refining the desktop experience
+
+## About Me
+
+I'm a Computer Science student at Sewanee: The University of the South, graduating in May 2027.
+
+I'm interested in business analytics, sports analytics, software development, and finding practical ways to use technology to solve everyday problems.
+
+**Ansley Alexander**
+
+[GitHub Profile](https://github.com/AnsAlexander)
