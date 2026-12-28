@@ -46,6 +46,36 @@ My goal was to combine my interest in technology with my passion for organizatio
 - Important dates
 - Journal entries and reflection prompts
 
+
+## Application Screenshots
+
+The screenshots below use fictional sample data to demonstrate the application's functionality.
+
+### Overview Dashboard
+
+A central workspace for daily tasks, priorities, personal goals, and scheduled activities.
+
+![Overview Dashboard](Dashboard.png)
+
+### Daily Planner
+
+An organized view of schedules, priorities, tasks, notes, and goal progress.
+
+![Daily Planner](Planner.png)
+
+### Academic Dashboard
+
+Course management, assignment tracking, GPA projections, and graduation credit progress.
+
+![Academic Dashboard](Academics.png)
+
+### Financial Dashboard
+
+Monthly budgeting, income and expense tracking, savings goals, and transaction management.
+
+![Financial Dashboard](Finance.png)
+
+
 ## Technologies Used
 
 - JavaScript
