@@ -103,7 +103,7 @@ The application stores user-entered information locally rather than requiring an
 
 ## Development
 
-I developed the concept, design direction, feature requirements, and personalized workflows for Becoming, using AI assistance throughout implementation, debugging, and testing.
+I developed the concept, design direction, feature requirements, and personalized workflows for Becoming, using AI assistance throughout debugging and testing!
 
 This portfolio edition represents the core application rather than every personalized update in my installed version.
 
