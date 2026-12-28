@@ -1,0 +1,44 @@
+import React,{useState} from 'react';
+import {Heart,Compass,BookOpen,CalendarHeart,Gift,Palette,Users,Plus,Pencil,Trash2,CheckCircle2} from 'lucide-react';
+import {PERSONAL_CATEGORIES,BOOK_STAGES,DATE_TYPES,personalSummary} from './personal.js';
+
+const categoryIcons=[Compass,Palette,Users,Gift];
+const formatDate=date=>new Date(date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+function Action({item,kind,onEdit,onDelete}){return <div className="task-actions"><button className="icon-button" title={'Edit '+item.title} aria-label={'Edit '+item.title} onClick={()=>onEdit(kind,item)}><Pencil size={15}/></button><button className="icon-button" title={'Delete '+item.title} aria-label={'Delete '+item.title} onClick={()=>onDelete(kind,item)}><Trash2 size={15}/></button></div>}
+function Add({onClick,children}){return <button className="outline" onClick={onClick}><Plus size={16}/>{children}</button>}
+export function PersonalPage({data,date,onEdit,onDelete,onToggle,onNotes,onPickDate}){
+ const p=data.personal,s=personalSummary(p,date),[filter,setFilter]=useState('All books'),[hideDone,setHideDone]=useState(false);
+ const books=p.books.filter(b=>filter==='All books'||b.stage===filter);
+ const actions={onEdit,onDelete};
+ return <>
+ <div className="personal-hero"><div><p className="academic-kicker">The little things · 2027</p><h1>A life <em>well lived.</em></h1><p>Make time for the people, places and little moments you love.</p></div><div className="personal-hero-photo"><img src={import.meta.env.BASE_URL+'sailboat.png'} alt="A sailboat on calm coastal waters"/></div></div>
+ <div className="personal-stats">
+ <section className="academic-stat blue"><div><small>BUCKET LIST</small><Compass size={18}/></div><strong>{s.completed}<span> / {p.list.length}</span></strong><p>Experiences and personal plans completed</p></section>
+ <section className="academic-stat pink"><div><small>BOOKS FINISHED</small><BookOpen size={18}/></div><strong>{s.finished}<span> / {p.books.length}</span></strong><p>Your reading journey</p></section>
+ <section className="academic-stat cream"><div><small>LOOKING FORWARD TO</small><CalendarHeart size={18}/></div><strong>{s.next?formatDate(s.next.date):'—'}</strong><p>{s.next?.title??'No upcoming dates yet'}</p></section>
+ </div>
+ <section className="panel personal-list"><div className="section-top"><div><h2>My life <em>list.</em></h2><p>Experiences, hobbies, relationships and things to look forward to.</p></div><div className="personal-list-actions"><label className="personal-toggle"><input type="checkbox" checked={hideDone} onChange={e=>setHideDone(e.target.checked)}/> Hide completed</label><Add onClick={()=>onEdit('list',null)}>Add item</Add></div></div>
+ <div className="personal-list-grid">{PERSONAL_CATEGORIES.map((category,i)=>{const Icon=categoryIcons[i],all=p.list.filter(x=>x.category===category),visible=all.filter(x=>!hideDone||!x.done);return <article className="personal-category" key={category}><div className="personal-category-head"><Icon size={20} strokeWidth={1.5}/><h3>{category}</h3><button className="icon-button" title={'Add '+category} aria-label={'Add '+category} onClick={()=>onEdit('list',null,{category})}><Plus size={18}/></button></div><p>{all.filter(x=>x.done).length} of {all.length} complete</p>{!visible.length?<p className="personal-empty">{all.length?'All items completed.':'Nothing added yet.'}</p>:visible.map(x=><div className="personal-item" key={x.id}><label className={x.done?'checked':''}><input type="checkbox" checked={x.done} onChange={()=>onToggle(x.id)}/><span>{x.title}</span></label><Action item={x} kind="list" {...actions}/><div className="personal-item-detail">{x.date&&<button className="text-button" onClick={()=>onPickDate(x.date)}>{formatDate(x.date)}</button>}{x.notes&&<p>{x.notes}</p>}</div></div>)}</article>})}</div>
+ </section>
+ <div className="personal-columns"><section className="panel personal-books"><div className="section-top"><div><h2>The reading <em>list.</em></h2><p>Books to discover, enjoy and remember.</p></div><Add onClick={()=>onEdit('books',null)}>Add book</Add></div><label className="personal-filter">Status<select value={filter} onChange={e=>setFilter(e.target.value)}>{['All books',...BOOK_STAGES].map(x=><option key={x}>{x}</option>)}</select></label>
+ {books.length?books.map(b=><article className="personal-book" key={b.id}><span className="personal-book-icon"><BookOpen size={23} strokeWidth={1.3}/></span><div><h3>{b.title}</h3>{b.author&&<p>{b.author}</p>}<span className="career-stage">{b.stage}</span>{b.rating!==null&&<span className="personal-rating" aria-label={b.rating+' out of 5 stars'}>{'★'.repeat(b.rating)}{'☆'.repeat(5-b.rating)}</span>}{b.notes&&<p className="personal-note">{b.notes}</p>}</div><Action item={b} kind="books" {...actions}/></article>):<p className="career-empty">{p.books.length?'No books match this status.':'Add the first book on your reading list.'}</p>}
+ </section><div className="planner-stack">
+ <section className="panel personal-dates"><div className="section-top"><div><h2>Special <em>dates.</em></h2><p>Birthdays, trips, anniversaries and celebrations.</p></div><Add onClick={()=>onEdit('dates',null)}>Add date</Add></div>
+ {p.dates.length?p.dates.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(d=><div className="personal-date" key={d.id}><div className="career-date-block"><small>{new Date(d.date+'T12:00:00').toLocaleDateString('en-US',{month:'short'})}</small><strong>{Number(d.date.slice(-2))}</strong></div><div><h3>{d.title}</h3><p>{d.type}{d.date<date?' · Past date':''}</p>{d.notes&&<p className="personal-note">{d.notes}</p>}<button className="text-button" onClick={()=>onPickDate(d.date)}>View in Planner</button></div><Action item={d} kind="dates" {...actions}/></div>):<p className="career-empty">Keep the dates you want to remember close.</p>}
+ </section>
+ <section className="panel personal-notes"><div className="section-top"><div><h2>Little <em>notes.</em></h2><p>Ideas, memories and things to remember.</p></div></div><label className="field"><span className="sr-only">Personal notes</span><textarea rows={5} value={data.notes.Personal??''} placeholder="A space for whatever is on your mind…" onChange={e=>onNotes(e.target.value)}/></label></section></div></div>
+ </>;
+}
+const labels={list:'life list item',books:'book',dates:'special date'};
+export const personalKindLabel=kind=>labels[kind];
+export function PersonalForm({kind,item,context={},date,onSave,onClose}){
+ const [error,setError]=useState('');
+ return <form onSubmit={e=>{e.preventDefault();const fd=new FormData(e.currentTarget),get=k=>String(fd.get(k)??'').trim(),title=get('title');if(!title){setError('Please enter a title.');return}const notes=get('notes');
+ onSave(kind==='list'?{title,category:get('category'),date:get('date'),notes,done:item?.done??false}:kind==='books'?{title,author:get('author'),stage:get('stage'),rating:get('rating')?Number(get('rating')):null,notes}:{title,date:get('date'),type:get('type'),notes})}}>
+ <label className="field">{kind==='books'?'Book title':kind==='dates'?'Occasion':'Title'}<input name="title" required maxLength={160} defaultValue={item?.title??''} autoFocus/></label>
+ {kind==='list'&&<><label className="field">Category<select name="category" defaultValue={item?.category??context.category??PERSONAL_CATEGORIES[0]}>{PERSONAL_CATEGORIES.map(x=><option key={x}>{x}</option>)}</select></label><label className="field">Target date (optional)<input name="date" type="date" min="2027-01-01" max="2027-12-31" defaultValue={item?.date??''}/></label></>}
+ {kind==='books'&&<><label className="field">Author (optional)<input name="author" maxLength={160} defaultValue={item?.author??''}/></label><label className="field">Reading status<select name="stage" defaultValue={item?.stage??BOOK_STAGES[0]}>{BOOK_STAGES.map(x=><option key={x}>{x}</option>)}</select></label><label className="field">Rating (optional)<select name="rating" defaultValue={item?.rating??''}><option value="">Not rated</option>{[1,2,3,4,5].map(x=><option key={x} value={x}>{x} out of 5</option>)}</select></label></>}
+ {kind==='dates'&&<><label className="field">Occasion type<select name="type" defaultValue={item?.type??DATE_TYPES[0]}>{DATE_TYPES.map(x=><option key={x}>{x}</option>)}</select></label><label className="field">Date<input name="date" type="date" required min="2027-01-01" max="2027-12-31" defaultValue={item?.date??date}/></label></>}
+ <label className="field">Notes (optional)<textarea name="notes" rows={4} maxLength={4000} defaultValue={item?.notes??''}/></label>{error&&<p role="alert">{error}</p>}
+ <div className="modal-actions"><button className="outline" type="button" onClick={onClose}>Cancel</button><button className="primary" type="submit">Save {labels[kind]}</button></div></form>;
+}
